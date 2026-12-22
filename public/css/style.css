@@ -1,0 +1,422 @@
+body{
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+}
+h1{
+    font-family:'Bodoni Moda SC', serif;
+    font-weight:700;
+    letter-spacing:0.8px;
+    line-height:1.15;
+}
+.container{
+    flex:1;
+}
+/*navbar*/
+.navbar{
+   height:5rem; 
+   background-color:#f8f9fa;
+}
+.fa-compass{
+    color:#fe424d;
+    font-size:2rem;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.5);
+      
+}
+.nav-link{
+    color:#222222 !important;
+    font-size:1.2rem;
+} /*footer*/
+.f-info-links a{
+    text-decoration:none;
+    color:#222222;
+}
+.f-info-links a:hover{
+   text-decoration:underline;
+}
+.f-info{
+    height:8rem;
+    background-color:#ebebeb;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-around;
+    align-items:center;
+    font-size:1rem;
+}
+.f-info-socials,.f-info-brand{
+    margin-right:1rem;
+    width:100%;
+    display:flex;
+    justify-content:center;
+   
+}
+/*cards from index.js*/
+.card{
+    border:none !important;
+    margin-bottom:2rem;
+
+}
+.card-img-top{
+    border-radius: 1rem !important;
+    width:100% !important;
+    object-fit:cover !important;
+}
+.card-body{
+    padding:0 !important;
+}
+.card-text p{
+    font-weight:600 !important;
+}
+
+
+.listing-link{
+    text-decoration: none;
+}
+.card-img-overlay{
+       opacity:0;
+   }
+.card-img-overlay:hover{
+       opacity:0.2;
+       background-color:rgb(255, 255, 255);
+       color:black;
+       font-size:2rem;
+       display:flex;
+       justify-content:center;
+       align-items:center;
+   }
+   /*new page*/
+   .add-btn{
+    background-color:#fe424d !important;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.5);
+    color:white;
+    border:none;
+    font-size:1.2rem;
+    padding:0.5rem 1rem;
+    border-radius:0.5rem;
+   }
+   /*edit page*/
+   .edit-btn{
+    background-color:#fe424d !important;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.5);
+    color:white;
+    border:none;
+    font-size:1.2rem;
+    padding:0.5rem 1rem;
+    border-radius:0.5rem;
+   }
+   /*show page*/
+   .show-img{
+    width:100% !important;
+    height:auto !important;
+    object-fit:unset !important;
+    max-height:none !important;
+    background:#f8fafc;
+    border-radius:1rem !important;
+    display:block;
+    }
+    .card:has(.show-img){
+     overflow:hidden;
+     border-radius:1rem !important;
+     background:#ffffff;
+     box-shadow:0 18px 45px rgba(15, 23, 42, 0.12);
+     position:relative;
+        width:min(100%, 540px);
+        margin:0 auto;
+     transition:transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:has(.show-img) .card-body{
+       position:absolute;
+       left:0;
+       right:0;
+       bottom:0;
+       padding:1rem 1.15rem 0.95rem !important;
+       z-index:2;
+       background:linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.88) 100%);
+       color:#ffffff;
+       transform:translateY(0);
+       transition:transform 0.3s ease, background 0.3s ease;
+   }
+   .card:has(.show-img) .card-title,
+   .card:has(.show-img) .card-text{
+       margin:0 !important;
+       color:#ffffff !important;
+       font-weight:700;
+       letter-spacing:0.2px;
+       text-shadow:0 2px 10px rgba(0, 0, 0, 0.25);
+   }
+   .card:has(.show-img):hover{
+       transform:translateY(-6px);
+       box-shadow:0 24px 60px rgba(15, 23, 42, 0.18);
+   }
+   .card:has(.show-img):hover .card-body{
+       background:linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.94) 100%);
+   }
+   .card:has(.show-img) .show-img{
+       transition:transform 0.5s ease;
+       height:auto !important;
+   }
+   .card:has(.show-img):hover .show-img{
+       transform:scale(1.02);
+   }
+   .card:has(.show-img) + ul{
+       margin:1.5rem 0 0;
+       padding:0;
+       display:grid;
+       gap:0.85rem;
+   }
+   .card:has(.show-img) + ul li{
+       list-style:none;
+       background:#ffffff;
+       border:1px solid rgba(148, 163, 184, 0.18);
+       border-radius:0.9rem;
+       padding:0.9rem 1rem;
+       box-shadow:0 8px 24px rgba(15, 23, 42, 0.05);
+       transition:transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+   }
+   .card:has(.show-img) + ul li:hover{
+       transform:translateX(4px);
+       border-color:rgba(254, 66, 77, 0.28);
+       box-shadow:0 14px 30px rgba(15, 23, 42, 0.09);
+   }
+   .col-8.offset-2 > a[href$="/edit"],
+   .col-8.offset-2 > form button[type="submit"]{
+    display:inline-block;
+    margin-top:0.25rem;
+    padding:0.55rem 1.15rem;
+    border-radius:0.6rem;
+    border:1px solid #fe424d;
+    background:#ffffff;
+    color:#fe424d;
+    font-weight:600;
+    text-decoration:none;
+    transition:background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+   }
+   .col-8.offset-2 > a[href$="/edit"]:hover,
+   .col-8.offset-2 > form button[type="submit"]:hover{
+    background:#fe424d;
+    color:#ffffff;
+    box-shadow:0 10px 24px rgba(254, 66, 77, 0.24);
+    transform:translateY(-1px);
+   }
+   .col-8.offset-2 > form{
+    display:inline-block;
+    margin-left:0.5rem;
+   }
+   .col-8.offset-2 > form button[type="submit"]{
+    cursor:pointer;
+   }
+    /* show page edit/delete controls */
+    .inline-form{display:inline-block;margin-left:0.5rem}
+    .edit-link{
+    
+     display:inline-block;
+     margin-top:0.25rem;
+     padding:0.55rem 1.15rem;
+     border-radius:0.6rem;
+     border:1px solid #fe424d;
+     background:#ffffff;
+     color:#fe424d;
+     font-weight:600;
+     text-decoration:none;
+     transition:background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+     cursor:pointer;
+    }
+    .delete-btn{
+        opacity:0.5;
+     display:inline-block;
+     margin-top:0.25rem;
+     padding:0.55rem 1.15rem;
+     border-radius:0.6rem;
+     border:1px solid #fe424d;
+     background:#ffffff;
+     color:#000000;
+     font-weight:600;
+     text-decoration:none;
+     transition:background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+     cursor:pointer;
+    }
+    .edit-link:hover{
+     border-color:#000000;
+     background:#fe424d;
+     color:#ffffff;
+     box-shadow:0 10px 24px rgba(254, 66, 77, 0.24);
+     transform:translateY(-1px);
+    }
+    .delete-btn:hover{
+     opacity:0.9;
+     background:#fe424d;
+     border-color:#000000;
+     color:#ffffff;
+     box-shadow:0 10px 24px rgba(254, 66, 77, 0.24);
+     transform:translateY(-1px);
+    }
+
+    /* ── Reviews Section ── */
+    .reviews-section{
+        margin-top:2rem;
+    }
+    .reviews-section h4{
+        font-family:'Bodoni Moda SC', serif;
+        font-weight:700;
+        letter-spacing:0.5px;
+        color:#0f172a;
+        margin-bottom:1.2rem;
+    }
+    .review-count{
+        font-size:0.95rem;
+        color:#64748b;
+        margin-bottom:1.2rem;
+        font-weight:500;
+    }
+
+    /* Leave a Review form */
+    .review-form-card{
+        background:#ffffff;
+        border-radius:1rem;
+        padding:1.5rem;
+        box-shadow:0 8px 24px rgba(15,23,42,0.07);
+        border:1px solid rgba(148,163,184,0.15);
+        margin-bottom:2rem;
+    }
+    .review-form-card h4{
+        margin-bottom:1.2rem;
+    }
+    .review-form-card .form-label{
+        font-weight:600;
+        color:#0f172a;
+        font-size:0.95rem;
+    }
+    .review-form-card .form-control{
+        border-radius:0.6rem;
+        border:1px solid rgba(148,163,184,0.35);
+        font-size:0.95rem;
+        transition:border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .review-form-card .form-control:focus{
+        border-color:#fe424d;
+        box-shadow:0 0 0 3px rgba(254,66,77,0.12);
+    }
+    .review-form-card .form-range::-webkit-slider-thumb{
+        background:#fe424d;
+    }
+    .review-form-card .form-range::-moz-range-thumb{
+        background:#fe424d;
+    }
+    .review-form-card .form-range:focus{
+        outline:none;
+        box-shadow:none;
+    }
+    .review-submit-btn{
+        background-color:#ffffff !important;
+        color:#fe424d !important;
+        border-color:#000000;
+        border-radius:0.6rem;
+        padding:0.5rem 1.3rem;
+        font-weight:600;
+        font-size:1rem;
+        box-shadow:0 4px 12px rgba(254,66,77,0.22);
+        transition:transform 0.2s ease, box-shadow 0.2s ease;
+        cursor:pointer;
+    }
+    .review-submit-btn:hover{
+        /*transform:translateY(-2px);*/
+        box-shadow:0 8px 20px rgba(254,66,77,0.30);
+    }
+
+    /* Individual review cards */
+    .review-card{
+        background:#ffffff;
+        border-radius:0.9rem;
+        padding:1.1rem 1.2rem;
+        margin-bottom:1rem;
+        border:1px solid rgba(148,163,184,0.15);
+        box-shadow:0 6px 18px rgba(15,23,42,0.06);
+        transition:transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        position:relative;
+    }
+    .review-card:hover{
+        transform:translateY(-3px);
+        border-color:rgba(254,66,77,0.25);
+        box-shadow:0 12px 30px rgba(15,23,42,0.10);
+    }
+    .review-card::before{
+        content:'';
+        position:absolute;
+        left:0;
+        top:0;
+        bottom:0;
+        width:4px;
+        background:#fe424d;
+        border-radius:4px 0 0 4px;
+        opacity:0;
+        transition:opacity 0.25s ease;
+    }
+    .review-card:hover::before{
+        opacity:1;
+    }
+    .review-rating{
+        display:inline-flex;
+        align-items:center;
+        gap:0.3rem;
+        background:rgba(254,66,77,0.08);
+        color:#fe424d;
+        font-weight:700;
+        font-size:0.88rem;
+        padding:0.25rem 0.65rem;
+        border-radius:2rem;
+        margin-bottom:0.6rem;
+    }
+    .review-comment{
+        color:#334155;
+        font-size:0.97rem;
+        line-height:1.6;
+        margin:0;
+    }
+    .review-stars{
+        color:#fe424d;
+        letter-spacing:1px;
+        font-size:1rem;
+    }
+    .no-reviews{
+        color:#94a3b8;
+        font-size:0.95rem;
+        font-style:italic;
+        padding:1rem 0;
+    }
+    .review-author{
+    display:inline-flex;
+    align-items:center;
+    gap:0.35rem;
+    font-weight:700;
+    font-size:0.92rem;
+    color:#0f172a;
+}
+.review-author i{
+    color:#fe424d;
+    font-size:1.1rem;
+}
+/* review delete button */
+.review-delete-form{
+    display:inline-flex;
+    align-items:center;
+}
+.review-delete-btn{
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:0.3rem 0.5rem;
+    border-radius:0.4rem;
+    color:#0f172a;
+    font-size:1rem;
+    transition:color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    line-height:1;
+}
+.review-delete-btn:hover{
+    color:#fe424d;
+    background:rgba(254,66,77,0.08);
+    transform:scale(1.15);
+}
+.review-delete-btn i{
+    pointer-events:none;
+}
