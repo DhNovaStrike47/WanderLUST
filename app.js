@@ -41,7 +41,6 @@ mongoose.connect(dbUrl)
 
 const store = MongoStore.create({
     mongoUrl: dbUrl,
-    crypto: { secret },
     touchAfter: 24 * 3600,
 });
 store.on("error", (err) => console.log("SESSION STORE ERROR", err));
